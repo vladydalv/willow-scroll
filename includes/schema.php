@@ -339,6 +339,12 @@ function willow_scroll_sanitize_selector( $selector ) {
 	if ( ! preg_match( '/^[a-zA-Z0-9\s\-_#.,>:+~*\[\]="\'()^$|]+$/', $selector ) ) {
 		return '';
 	}
+	// An unclosed quote, bracket or parenthesis would swallow the rest of the stylesheet.
+	if ( substr_count( $selector, '"' ) % 2 || substr_count( $selector, "'" ) % 2
+		|| substr_count( $selector, '(' ) !== substr_count( $selector, ')' )
+		|| substr_count( $selector, '[' ) !== substr_count( $selector, ']' ) ) {
+		return '';
+	}
 	return preg_replace( '/\s+/', ' ', $selector );
 }
 

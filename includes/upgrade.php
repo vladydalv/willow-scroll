@@ -22,7 +22,8 @@ function willow_scroll_maybe_upgrade() {
 	if ( is_array( $old ) ) {
 		update_option( 'willow_scroll_settings', willow_scroll_migrate_settings( $old ) );
 	}
-	if ( $version < 2 ) {
+	// Only sites that ran a 1.x version have old page data; a fresh install has none.
+	if ( $version < 2 && is_array( $old ) ) {
 		update_option( 'willow_scroll_meta_pending', 1, false );
 	}
 	update_option( 'willow_scroll_db_version', WILLOW_SCROLL_DB_VERSION );

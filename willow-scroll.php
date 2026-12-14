@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Willow Scroll
  * Description:       Transparent or sticky header with its own background, logo and height, set for the whole site, for a template or for a single page.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Vlad Zelinskyi
  * Author URI:        https://www.spacenerd.space/
  * License:           GPLv2 or later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WILLOW_SCROLL_VERSION', '1.0.0' );
+define( 'WILLOW_SCROLL_VERSION', '1.0.1' );
 define( 'WILLOW_SCROLL_DB_VERSION', 8 );
 define( 'WILLOW_SCROLL_FILE', __FILE__ );
 define( 'WILLOW_SCROLL_PATH', plugin_dir_path( __FILE__ ) );

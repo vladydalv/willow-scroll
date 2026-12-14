@@ -3,9 +3,9 @@ Contributors: wpspacenerd
 Donate link: https://www.spacenerd.space/
 Tags: sticky header, transparent header, header, block themes, scroll
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,10 +120,22 @@ The settings, the template rules and the result of header detection are stored a
 
 == Upgrade Notice ==
 
+= 1.0.1 =
+Compatibility with WordPress 7.2.
+
 = 1.0.0 =
 First public release.
 
 == Changelog ==
+
+= 1.0.1 =
+* Tested with WordPress 7.2.
+* Fixed: the selected option in segmented controls lost its highlight with the new WordPress components.
+* Fixed: with a theme color variable that is never defined on the page, detection saved again on every admin visit.
+* Fixed: "Detect again" could be blocked as a popup; errors now show a notice.
+* Fixed: a fresh install no longer runs the old data migration.
+* Safer header selectors: unclosed quotes or brackets are rejected.
+* Older Safari: switching to the mobile layout works.
 
 = 1.0.0 =
 * First public release.

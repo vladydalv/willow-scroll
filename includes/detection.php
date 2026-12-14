@@ -46,6 +46,10 @@ function willow_scroll_register_detection() {
 							'type'                 => 'object',
 							'additionalProperties' => array( 'type' => 'string' ),
 						),
+						'checked'      => array(
+							'type'  => 'array',
+							'items' => array( 'type' => 'string' ),
+						),
 						'layouts'      => array(
 							'type'  => 'array',
 							'items' => array(
@@ -75,6 +79,8 @@ function willow_scroll_sanitize_detection( $input ) {
 		'themeOverlay' => ! empty( $input['themeOverlay'] ),
 		'found'        => ! empty( $input['found'] ),
 		'colors'       => willow_scroll_sanitize_color_map( $input['colors'] ?? array() ),
+		// Variables already read once, defined on the page or not: never read again.
+		'checked'      => array_values( array_slice( preg_grep( '/^--[A-Za-z0-9_-]+$/', array_map( 'strval', (array) ( $input['checked'] ?? array() ) ) ), 0, 200 ) ),
 		'layouts'      => array_values( array_intersect( array( 'desktop', 'mobile' ), (array) ( $input['layouts'] ?? array() ) ) ),
 		'at'           => time(),
 	);
@@ -108,7 +114,7 @@ function willow_scroll_enqueue_detection() {
 	$stored  = willow_scroll_detection();
 	$layouts = $stored['layouts'] ?? array();
 	$vars    = willow_scroll_palette_vars();
-	$missing = array_diff( $vars, array_keys( $stored['colors'] ?? array() ) );
+	$missing = array_diff( $vars, array_keys( $stored['colors'] ?? array() ), $stored['checked'] ?? array() );
 	if ( $stored && in_array( 'desktop', $layouts, true ) && in_array( 'mobile', $layouts, true ) && ! $missing ) {
 		return;
 	}

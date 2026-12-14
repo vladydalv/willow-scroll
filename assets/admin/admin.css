@@ -289,7 +289,8 @@ body.settings_page_willow-scroll #wpbody-content {
 }
 
 /* Segmented control: selected option in the accent. */
-.ws-root .ws-seg .components-toggle-group-control-option-base[aria-checked="true"] {
+.ws-root .ws-seg [role="radio"][aria-checked="true"],
+.ws-root .ws-seg button[aria-pressed="true"] {
 	background: var(--ws-accent);
 	color: #fff;
 	border-radius: 3px;

@@ -405,7 +405,11 @@
 	if ( cfg.header && ( header = findHeader() ) ) {
 		syncMobile();
 		if ( mobileMq ) {
-			mobileMq.addEventListener( 'change', syncMobile );
+			if ( mobileMq.addEventListener ) {
+				mobileMq.addEventListener( 'change', syncMobile );
+			} else {
+				mobileMq.addListener( syncMobile ); // Safari < 14
+			}
 		}
 	}
 

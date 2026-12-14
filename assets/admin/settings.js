@@ -350,9 +350,11 @@
 
 		// Picks up a result saved meanwhile by the site visit (detection runs on the site).
 		function refreshDetection() {
-			apiFetch( { path: '/wp/v2/settings' } ).then( function ( res ) {
-				detectedV[ 1 ]( asObject( res.willow_scroll_detected ) );
-			} );
+			apiFetch( { path: '/wp/v2/settings' } )
+				.then( function ( res ) {
+					detectedV[ 1 ]( asObject( res.willow_scroll_detected ) );
+				} )
+				.catch( function () {} ); // Keeps what is shown; the next focus tries again.
 		}
 		useEffect( function () {
 			window.addEventListener( 'focus', refreshDetection );
@@ -364,10 +366,23 @@
 		// Forget the result; the next admin visit to the site detects again.
 		function detectAgain() {
 			clearingV[ 1 ]( true );
+			// Opened during the click, or the browser blocks it; the site loads once the result is cleared.
+			var win = window.open( '', '_blank' );
+			if ( win ) {
+				win.opener = null;
+			}
 			apiFetch( { path: '/wp/v2/settings', method: 'POST', data: { willow_scroll_detected: {} } } )
 				.then( function () {
 					detectedV[ 1 ]( {} );
-					window.open( page.homeUrl, '_blank', 'noopener' );
+					if ( win ) {
+						win.location.href = page.homeUrl;
+					}
+				} )
+				.catch( function ( err ) {
+					if ( win ) {
+						win.close();
+					}
+					notices.createErrorNotice( ( err && err.message ) || __( 'Detection could not be reset.', 'willow-scroll' ), { type: 'snackbar' } );
 				} )
 				.finally( function () {
 					clearingV[ 1 ]( false );

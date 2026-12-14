@@ -18,7 +18,7 @@
 	var stored = cfg.detected && cfg.detected.theme === cfg.themeKey ? cfg.detected : null;
 	var layoutKnown = !! stored && ( stored.layouts || [] ).indexOf( layout ) > -1;
 	var colorsMissing = ( cfg.colorVars || [] ).some( function ( v ) {
-		return ! stored || ! stored.colors || ! stored.colors[ v ];
+		return ! stored || ( ! ( stored.colors && stored.colors[ v ] ) && ( stored.checked || [] ).indexOf( v ) < 0 );
 	} );
 	if ( layoutKnown && ! colorsMissing ) {
 		return; // Already known for this theme and layout.
@@ -210,6 +210,10 @@
 			themeSticky: !! ( result && result.themeSticky ) || !! ( stored && stored.themeSticky ),
 			themeOverlay: !! ( result && result.themeOverlay ) || !! ( stored && stored.themeOverlay ),
 			found: !! result || !! ( stored && stored.found ),
+			// Variables the theme doesn't define stay unknown; without this list they would be read on every visit.
+			checked: ( ( stored && stored.checked ) || [] ).concat( cfg.colorVars || [] ).filter( function ( v, i, a ) {
+				return a.indexOf( v ) === i;
+			} ),
 		};
 		if ( stored ) {
 			value.layouts = ( stored.layouts || [] ).concat( layoutKnown ? [] : layout );
