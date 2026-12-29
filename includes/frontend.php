@@ -277,7 +277,9 @@ function willow_scroll_header_css( $o ) {
 		// Regular and sticky; JS switches to fixed + placeholder when sticky can't work.
 		// (Regular and not sticky gets no rule: the header stays where the theme puts it.)
 		$css .= "{$pos_target}{position:sticky;top:var(--willow-top);}";
-		$css .= "{$h}.willow-pos-fixed{position:fixed;left:0;right:0;}";
+		// The spacer goes before the header, so the header is no longer the first child and
+		// a theme's block gap (margin-top) would push the fixed header down: reset it.
+		$css .= "{$h}.willow-pos-fixed{position:fixed;left:0;right:0;margin-top:0;}";
 	}
 	$css .= "{$h}{transition:transform {$dur} {$ease},background-color {$dur} {$ease},-webkit-backdrop-filter {$dur} {$ease},backdrop-filter {$dur} {$ease},box-shadow {$dur} {$ease},padding {$dur} {$ease};}";
 	$css .= "{$h}.willow-is-hidden{transform:translateY(calc(-100% - var(--willow-top) - var(--willow-float,0px)));}";

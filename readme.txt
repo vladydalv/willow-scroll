@@ -5,7 +5,7 @@ Tags: sticky header, transparent header, header, block themes, scroll
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ The settings, the template rules and the result of header detection are stored a
 
 == Upgrade Notice ==
 
+= 1.0.2 =
+Fixes a gap above the sticky header on some themes.
+
 = 1.0.1 =
 Compatibility with WordPress 7.2.
 
@@ -127,6 +130,9 @@ Compatibility with WordPress 7.2.
 First public release.
 
 == Changelog ==
+
+= 1.0.2 =
+* Fixed: when sticky positioning can't work and the header switches to fixed, the theme's block gap pushed it down, leaving a gap above it.
 
 = 1.0.1 =
 * Tested with WordPress 7.2.
